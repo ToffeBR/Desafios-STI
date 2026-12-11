@@ -59,27 +59,22 @@ public class UFFMail {
         String primeiroNome = partes[0];
         String ultimoSobrenome = partes[partes.length - 1];
 
-        // 1. nome_sobrenome@id.uff.br
         sugestoes.add(primeiroNome + "_" + ultimoSobrenome + dominio);
 
-        // 2. nomesobrenome@id.uff.br
         sugestoes.add(primeiroNome + ultimoSobrenome + dominio);
 
-        // 3. iniciais + ultimo_sobrenome@id.uff.br
         StringBuilder iniciais = new StringBuilder();
         for (int i = 0; i < partes.length - 1; i++) {
             iniciais.append(partes[i].charAt(0));
         }
         sugestoes.add(iniciais + ultimoSobrenome + dominio);
 
-        // 4. primeiro_nome + iniciais_sobrenomes@id.uff.br
         StringBuilder iniciaisSobrenomes = new StringBuilder();
         for (int i = 1; i < partes.length; i++) {
             iniciaisSobrenomes.append(partes[i].charAt(0));
         }
         sugestoes.add(primeiroNome + iniciaisSobrenomes + dominio);
 
-        // 5. nome_meio@id.uff.br (ou sobrenome_nome se não houver nome do meio)
         if (partes.length > 2) {
             sugestoes.add(primeiroNome + "_" + partes[1] + dominio);
         } else {
